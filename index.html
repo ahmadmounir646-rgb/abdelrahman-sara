@@ -184,7 +184,11 @@ textarea{min-height:110px}
 <button id="music" aria-label="تشغيل/إيقاف الأغنية" title="أجمل فرحة · ماهر زين (بدون موسيقى)">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
 </button>
-<audio id="song" src="song.mp3?v=2" loop preload="auto"></audio>
+<audio id="song" loop preload="auto">
+  <source src="song.mp4" type="video/mp4">
+  <source src="song.m4a" type="audio/mp4">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 {
@@ -193,7 +197,8 @@ const CONFIG = {
   date: "2026-12-04T19:00:00+02:00", // تاريخ ووقت الحفلة (توقيت مصر)
   venue: "بيت العروسة",
   area: "المنصورة",
-  lat: null, lng: null,               // إحداثيات المكان لو متاحة، وإلا يتم البحث بالاسم
+  lat: 31.035529, lng: 31.359333,     // إحداثيات المكان
+  mapLink: "https://maps.app.goo.gl/kAqxc7CmKorYePaZ6", // لينك جوجل ماب
   whatsapp: ""                        // رقم واتساب لاستقبال الرسائل بصيغة دولية مثل 201012345678
 };
 /* =================================== */
@@ -212,7 +217,7 @@ $("venue").textContent = CONFIG.venue;
 $("area").textContent = CONFIG.area;
 const q = encodeURIComponent(CONFIG.venue + " " + CONFIG.area);
 const hasLL = CONFIG.lat != null && CONFIG.lng != null;
-$("gmap").href = hasLL ? `https://www.google.com/maps/search/?api=1&query=${CONFIG.lat},${CONFIG.lng}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
+$("gmap").href = CONFIG.mapLink ? CONFIG.mapLink : hasLL ? `https://www.google.com/maps/search/?api=1&query=${CONFIG.lat},${CONFIG.lng}` : `https://www.google.com/maps/search/?api=1&query=${q}`;
 $("amap").href = hasLL ? `https://maps.apple.com/?ll=${CONFIG.lat},${CONFIG.lng}&q=${q}` : `https://maps.apple.com/?q=${q}`;
 
 function tick(){
@@ -269,7 +274,6 @@ $("env").addEventListener("click", () => {
   if (opened) return; opened = true;
   $("env").classList.remove("pulse");
   $("env").classList.add("open");
-  if (song.error) song.load();
   playSong();
   mbtn.classList.add("on");
   setTimeout(() => { $("gate").classList.add("gone"); document.body.classList.remove("locked"); }, reduce ? 0 : 900);
