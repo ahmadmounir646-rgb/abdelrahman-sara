@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خطوبة عبدالرحمن وسارة</title>
-<meta name="description" content="دعوة لحضور حفل خطوبة عبدالرحمن وسارة">
-<meta property="og:title" content="خطوبة عبدالرحمن وسارة">
+<title>خطوبة د. عبدالرحمن ود. سارة</title>
+<meta name="description" content="دعوة لحضور حفل خطوبة د. عبدالرحمن ود. سارة">
+<meta property="og:title" content="خطوبة د. عبدالرحمن ود. سارة">
 <meta property="og:description" content="يسعدنا حضوركم لمشاركتنا فرحتنا">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,8 +89,16 @@ label{font-size:14px;color:var(--soft)}
 input,textarea{width:100%;font:16px/1.6 Tajawal,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
 textarea{min-height:110px}
 .hint{font-size:14px;color:var(--soft);margin:2px 0 0;text-align:center}
+.wall{display:grid;gap:12px;margin-top:22px;text-align:start}
+.note{background:var(--pink2);border-radius:16px;padding:14px 16px;border:1px solid var(--line);animation:pop .5s ease}
+.note p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note b{display:block;color:var(--rose);font-size:15px;margin-top:6px}
+.note small{color:var(--soft);font-size:13px;font-weight:400;margin-inline-start:6px}
+.empty{color:var(--soft);text-align:center;font-size:15px}
+#send[disabled]{opacity:.6;cursor:wait}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .closing{text-align:center;margin:36px auto 10px;font:400 26px/1.5 "Aref Ruqaa",serif;color:var(--rose)}
-.foot{text-align:center;color:var(--soft);font-size:14px}
+.foot{text-align:center;color:var(--soft);font-size:20px}
 
 #music{position:fixed;z-index:5;bottom:max(18px,env(safe-area-inset-bottom));left:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--rose);color:var(--paper);display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgb(120 40 60/.6)}
 #music.on{display:grid}
@@ -124,13 +132,13 @@ textarea{min-height:110px}
   <article class="card rise">
     <p class="tag">بقلوبٍ يملؤها الحب والفرح</p>
     <span class="label">حفل خطوبة</span>
-    <h1>عبدالرحمن<span class="amp">&amp;</span>سارة</h1>
-    <p class="sub en">Abdelrahman &amp; Sara · Engagement</p>
+    <h1>د. عبدالرحمن<span class="amp">&amp;</span>د. سارة</h1>
+    <p class="sub en">Dr. Abdelrahman &amp; Dr. Sara · Engagement</p>
     <svg class="flor" viewBox="0 0 160 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
       <path d="M4 12h52M104 12h52"/><path d="M80 4c-6 0-10 4-10 8s4 8 10 8 10-4 10-8-4-8-10-8z" fill="var(--pink)"/>
       <path d="M58 12c4-6 8-6 10 0-2 6-6 6-10 0zM102 12c-4-6-8-6-10 0 2 6 6 6 10 0z"/>
     </svg>
-    <p class="lead">يتشرّف عبدالرحمن وسارة بدعوتكم لمشاركتهما فرحتهما، فحضوركم يكمّل جمال الليلة ويملؤها بهجة.</p>
+    <p class="lead">يتشرّف د. عبدالرحمن ود. سارة بدعوتكم لمشاركتهما فرحتهما، فحضوركم يكمّل جمال الليلة ويملؤها بهجة.</p>
   </article>
 
   <section class="sec rise" aria-labelledby="t-when">
@@ -167,18 +175,19 @@ textarea{min-height:110px}
     <p class="area">اكتبوا لنا كلمة حلوة أو دعوة تفضل معانا العمر كله</p>
     <form id="msgForm" novalidate>
       <label for="who">اسمك</label>
-      <input id="who" autocomplete="name" placeholder="مثلاً: خالتو منى">
+      <input id="who" autocomplete="name" maxlength="40" placeholder="مثلاً: خالتو منى">
       <label for="msg">رسالتك</label>
-      <textarea id="msg" placeholder="ربنا يتمم لكم على خير…"></textarea>
-      <a class="btn fill" id="send" target="_blank" rel="noopener">
+      <textarea id="msg" maxlength="500" placeholder="ربنا يتمم لكم على خير…"></textarea>
+      <button class="btn fill" id="send" type="submit">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
-        إرسال الرسالة عبر واتساب</a>
-      <p class="hint" id="hint">هتتفتح لك محادثة واتساب والرسالة مكتوبة جاهزة، اضغط إرسال من هناك.</p>
+        إرسال الرسالة</button>
+      <p class="hint" id="hint" aria-live="polite"></p>
     </form>
+    <div class="wall" id="wall" aria-live="polite"></div>
   </section>
 
   <p class="closing rise">وجودكم معنا هو أجمل هدية</p>
-  <p class="foot">عبدالرحمن &amp; سارة</p>
+  <p class="foot ruqaa">د. عبدالرحمن &amp; د. سارة</p>
 </main>
 
 <button id="music" aria-label="تشغيل/إيقاف الأغنية" title="أجمل فرحة · ماهر زين (بدون موسيقى)">
@@ -198,8 +207,8 @@ const CONFIG = {
   venue: "بيت العروسة",
   area: "المنصورة",
   lat: 31.035529, lng: 31.359333,     // إحداثيات المكان
-  mapLink: "https://maps.app.goo.gl/kAqxc7CmKorYePaZ6", // لينك جوجل ماب
-  whatsapp: ""                        // رقم واتساب لاستقبال الرسائل بصيغة دولية مثل 201012345678
+  mapLink: "", // سيبه فاضي: الزرار بيستخدم الإحداثيات اللي فوق
+  messagesApi: ""                     // لينك Google Apps Script (Web app URL) لحفظ رسائل الضيوف
 };
 /* =================================== */
 
@@ -231,15 +240,51 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
-function updateSend(){
-  const who = $("who").value.trim(), msg = $("msg").value.trim();
-  const text = `رسالة لعبدالرحمن وسارة 💗\n\n${msg || "ألف مبروك! ربنا يتمم لكم على خير"}${who ? "\n\n— " + who : ""}`;
-  $("send").href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(text)}`;
+/* guest messages */
+const wall = $("wall"), hint = $("hint"), sendBtn = $("send");
+const ago = t => {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return "دلوقتي";
+  if (m < 60) return "من " + ar(m) + " دقيقة";
+  const h = Math.round(m / 60); if (h < 24) return "من " + ar(h) + " ساعة";
+  return new Date(t).toLocaleDateString("ar-EG", {day:"numeric", month:"long"});
+};
+function note(m){
+  const d = document.createElement("div"); d.className = "note";
+  const p = document.createElement("p"); p.textContent = m.msg;
+  const b = document.createElement("b"); b.textContent = "— " + (m.name || "ضيف");
+  const sm = document.createElement("small"); sm.textContent = m.t ? ago(m.t) : "";
+  b.appendChild(sm); d.append(p, b); return d;
 }
-$("who").addEventListener("input", updateSend);
-$("msg").addEventListener("input", updateSend);
-$("msgForm").addEventListener("submit", e => e.preventDefault());
-updateSend();
+function render(list){
+  wall.replaceChildren();
+  if (!list.length){ const e = document.createElement("p"); e.className = "empty"; e.textContent = "كونوا أول من يكتب لنا ♡"; wall.appendChild(e); return; }
+  list.forEach(m => wall.appendChild(note(m)));
+}
+async function loadMessages(){
+  if (!CONFIG.messagesApi){ render([]); return; }
+  try{
+    const r = await fetch(CONFIG.messagesApi + "?t=" + Date.now());
+    const data = await r.json();
+    render(Array.isArray(data) ? data : []);
+  }catch(e){ console.warn("messages:", e); }
+}
+$("msgForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("who").value.trim().slice(0, 40), msg = $("msg").value.trim().slice(0, 500);
+  if (!msg){ hint.textContent = "اكتب رسالتك الأول ♡"; $("msg").focus(); return; }
+  if (!CONFIG.messagesApi){ hint.textContent = "خدمة الرسائل لسه ما اتفعلتش."; return; }
+  sendBtn.disabled = true; hint.textContent = "بنبعت رسالتك…";
+  try{
+    await fetch(CONFIG.messagesApi, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({name, msg})});
+    const first = wall.querySelector(".empty"); if (first) first.remove();
+    wall.prepend(note({name, msg, t: Date.now()}));
+    $("msg").value = ""; hint.textContent = "وصلت رسالتك، شكرًا ليك ♡";
+    setTimeout(loadMessages, 2500);
+  }catch(err){ hint.textContent = "حصلت مشكلة في الإرسال، جرّب تاني."; console.warn(err); }
+  sendBtn.disabled = false;
+});
+loadMessages();
 
 /* petals */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
