@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Ruqaa";src:url("ArefRuqaa-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Ruqaa";src:url("ArefRuqaa-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 /* VOICE: tender, warm, quiet — one lovely object.
    IDEA: a sealed invitation card in sugar paper with a blush-pink wax seal.
    PICTURE: the envelope on open, then a framed card with the names in Ruqaa script, petals drifting.
@@ -25,7 +27,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--pink2),var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.75 Tajawal,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 body.locked{overflow:hidden}
-.ruqaa{font-family:"Aref Ruqaa",serif}
+.ruqaa{font-family:"Ruqaa","Aref Ruqaa",serif}
 .en{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
 
 /* petals */
@@ -40,7 +42,7 @@ body.locked{overflow:hidden}
 .env:focus-visible{outline:3px solid var(--rose);outline-offset:6px}
 .env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top left,transparent 49.6%,var(--line) 50%,transparent 50.4%),linear-gradient(to top right,transparent 49.6%,var(--line) 50%,transparent 50.4%);border-radius:8px}
 .flap{position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(180deg,var(--pink),var(--pink2));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:2}
-.seal{position:absolute;left:50%;top:58%;translate:-50% -50%;z-index:3;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d98196,#a84661 70%);color:#fff4f0;display:grid;place-items:center;font:700 22px/1 "Aref Ruqaa",serif;box-shadow:0 6px 14px rgb(120 40 60/.4),inset 0 0 0 4px rgb(255 255 255/.15);transition:opacity .4s,transform .4s}
+.seal{position:absolute;left:50%;top:58%;translate:-50% -50%;z-index:3;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d98196,#a84661 70%);color:#fff4f0;display:grid;place-items:center;font:700 22px/1 "Ruqaa","Aref Ruqaa",serif;box-shadow:0 6px 14px rgb(120 40 60/.4),inset 0 0 0 4px rgb(255 255 255/.15);transition:opacity .4s,transform .4s}
 .env.open .flap{transform:rotateX(180deg)}
 .env.open .seal{opacity:0;transform:scale(.6)}
 .gate-txt{text-align:center;margin-top:28px;color:var(--soft)}
@@ -54,14 +56,14 @@ main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:clamp(28p
 .card::before{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:14px;opacity:.55;pointer-events:none}
 .tag{color:var(--soft);margin:0 0 6px}
 .label{display:inline-block;background:var(--pink2);color:var(--rose);padding:4px 18px;border-radius:99px;font-weight:700;font-size:15px}
-h1{margin:18px 0 4px;font:700 clamp(46px,12vw,76px)/1.15 "Aref Ruqaa",serif;color:var(--rose);text-wrap:balance}
+h1{margin:18px 0 4px;font:700 clamp(46px,12vw,76px)/1.15 "Ruqaa","Aref Ruqaa",serif;color:var(--rose);text-wrap:balance}
 h1 .amp{display:block;font-size:.5em;color:var(--gold);line-height:1.2}
 .sub{font-size:22px;color:var(--soft);margin:0 0 18px}
 .flor{width:160px;height:24px;margin:8px auto 14px;display:block;color:var(--gold)}
 .lead{max-width:30em;margin:0 auto;font-size:18px}
 
 .sec{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,40px);text-align:center}
-.sec h2{margin:0 0 14px;font:700 30px/1.3 "Aref Ruqaa",serif;color:var(--rose)}
+.sec h2{margin:0 0 14px;font:700 30px/1.3 "Ruqaa","Aref Ruqaa",serif;color:var(--rose)}
 .when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
 .when div{padding:6px 4px}
 .when .mid{border-inline:1px solid var(--line)}
@@ -97,7 +99,7 @@ textarea{min-height:110px}
 .empty{color:var(--soft);text-align:center;font-size:15px}
 #send[disabled]{opacity:.6;cursor:wait}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.closing{text-align:center;margin:36px auto 10px;font:400 26px/1.5 "Aref Ruqaa",serif;color:var(--rose)}
+.closing{text-align:center;margin:36px auto 10px;font:400 26px/1.5 "Ruqaa","Aref Ruqaa",serif;color:var(--rose)}
 .foot{text-align:center;color:var(--soft);font-size:20px}
 
 #music{position:fixed;z-index:5;bottom:max(18px,env(safe-area-inset-bottom));left:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--rose);color:var(--paper);display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgb(120 40 60/.6)}
