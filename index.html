@@ -9,7 +9,7 @@
 <meta property="og:description" content="يسعدنا حضوركم لمشاركتنا فرحتنا">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Ruqaa";src:url("ArefRuqaa-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:"Ruqaa";src:url("ArefRuqaa-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -28,6 +28,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--pink2),var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.75 Tajawal,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 body.locked{overflow:hidden}
 .ruqaa{font-family:"Ruqaa","Aref Ruqaa",serif}
+.naskh{font-family:Amiri,"Times New Roman",serif;font-weight:700}
 .en{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
 
 /* petals */
@@ -56,7 +57,7 @@ main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:clamp(28p
 .card::before{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:14px;opacity:.55;pointer-events:none}
 .tag{color:var(--soft);margin:0 0 6px}
 .label{display:inline-block;background:var(--pink2);color:var(--rose);padding:4px 18px;border-radius:99px;font-weight:700;font-size:15px}
-h1{margin:18px 0 4px;font:700 clamp(46px,12vw,76px)/1.15 "Ruqaa","Aref Ruqaa",serif;color:var(--rose);text-wrap:balance}
+h1{margin:18px 0 4px;font:700 clamp(44px,11vw,72px)/1.35 Amiri,"Times New Roman",serif;color:var(--rose);text-wrap:balance}
 h1 .amp{display:block;font-size:.5em;color:var(--gold);line-height:1.2}
 .sub{font-size:22px;color:var(--soft);margin:0 0 18px}
 .flor{width:160px;height:24px;margin:8px auto 14px;display:block;color:var(--gold)}
@@ -189,7 +190,7 @@ textarea{min-height:110px}
   </section>
 
   <p class="closing rise">وجودكم معنا هو أجمل هدية</p>
-  <p class="foot ruqaa">د. عبدالرحمن &amp; د. سارة</p>
+  <p class="foot naskh">د. عبدالرحمن &amp; د. سارة</p>
 </main>
 
 <button id="music" aria-label="تشغيل/إيقاف الأغنية" title="أجمل فرحة · ماهر زين (بدون موسيقى)">
@@ -210,7 +211,7 @@ const CONFIG = {
   area: "المنصورة",
   lat: 31.035529, lng: 31.359333,     // إحداثيات المكان
   mapLink: "", // سيبه فاضي: الزرار بيستخدم الإحداثيات اللي فوق
-  messagesApi: ""                     // لينك Google Apps Script (Web app URL) لحفظ رسائل الضيوف
+  messagesApi: "https://script.google.com/macros/s/AKfycbwxAn0bkHQSisKYFsUs4PmFQ_MCKEpuruRZBPWj5SzRyyb4KQSXsdvvmudg_ukJya4G/exec"                   // لينك Google Apps Script (Web app URL) لحفظ رسائل الضيوف
 };
 /* =================================== */
 
